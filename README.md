@@ -33,9 +33,8 @@ draft: true
 
 全部来自 [YangmaoSwitch/catalog](https://github.com/YangmaoSwitch/catalog) 的 `dist` 分支（`catalog.json`、`models.json`），由 `build.py` 静态生成到 `public/`，GitHub Actions 部署到 GitHub Pages（`.github/workflows/pages.yml`）：
 
-- 推送到 `main`、手动运行、收到 `catalog-updated` 时都重建。catalog 每次发布完会用 `WEBSITE_DISPATCH_TOKEN`（存在 catalog 仓库的密钥里，只对本仓库有 Actions 读写权限）手动运行本工作流，几分钟内上线；没配置令牌时只靠下面的每小时检查。
-- 同一时间只跑一次构建，新的排队、不打断正在部署的那次（打断部署可能让下一次部署失败）。
-- 每小时第 47 分钟检查一次 catalog 的 `dist` 分支：最新提交和线上 `build-info.json` 里记的不同就重建，相同就跳过。按计划目录变动后约一小时内上线，但 GitHub 定时任务实际经常被跳过（2026-11-27 至 11-30 只触发 7 次，间隔 5–10 小时），实际要 5–10 小时；跨仓库直接触发需要个人令牌，尚未采用。
+- 推送到 `main`、手动运行、收到 `catalog-updated` 时都重建。
+- 每小时第 47 分钟检查一次 catalog 的 `dist` 分支：最新提交和线上 `build-info.json` 里记的不同就重建，相同就跳过。按计划目录变动后约一小时内上线，但 GitHub 定时任务实际经常被跳过（2026-11-27 至 11-30 只触发 7 次，间隔 5–10 小时），实际要 5–10 小时；跨仓库直接触发需要个人令牌，不采用。
 - 构建按该提交的固定地址读数据，不受分支地址缓存影响。`build-info.json` 记录所用的 `dist` 提交和两份数据的生成时间。
 - GitHub 的定时任务经常延后或被跳过；急需上线时手动运行工作流，或向本仓库推一个提交。
 
