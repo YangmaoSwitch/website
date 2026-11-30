@@ -1,8 +1,8 @@
 name: pages
 
-# The catalog publishes its data to its `dist` branch on every change (the listing agent pushes several times a day).
-# A cross-repo trigger would need a personal token, so instead this checks every hour whether `dist` moved since
-# the deployed build (public/build-info.json) and rebuilds only then. Pushes here and manual runs always rebuild.
+# The catalog publishes its data to its `dist` branch on every change and then runs this workflow through
+# workflow_dispatch (catalog secret WEBSITE_DISPATCH_TOKEN). The hourly check is a fallback: it rebuilds only when
+# `dist` moved since the deployed build (build-info.json); GitHub skips most of these scheduled runs.
 on:
   push:
     branches: [main]
@@ -17,9 +17,10 @@ permissions:
   pages: write
   id-token: write
 
+# Queue instead of cancelling: catalog publishes come minutes apart, and a cancelled deploy can block the next one.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   check:
