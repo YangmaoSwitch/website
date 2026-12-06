@@ -11,7 +11,7 @@
   - 每条额度附官方依据链接和原文引用；只给新用户的活动标“新用户活动”；已结束的活动标“已下线”，保留不删。
 - **调用方式**：全站只分“免费”（免费模型或用免费额度）和“付费”两类，数量写成“免费 X · 付费 Y”。
 - **下载页**：Windows 安装包和 SHA-256；安全说明（Key 只存在用户本机，服务器不接触 Key，也不转发调用）。
-- **平台入驻页**：L1／L2／L3 接入规范，详见 [catalog/CONTRIBUTING.md](https://github.com/YangmaoSwitch/catalog/blob/main/CONTRIBUTING.md)。
+- **供应商入驻**：页面暂不发布（`build.py` 里已有内容，页面设计定稿后再上线）；L1／L2／L3 接入规范见 [catalog/CONTRIBUTING.md](https://github.com/YangmaoSwitch/catalog/blob/main/CONTRIBUTING.md)。
 - **机器可读**：`catalog.json`、`models.json`、JSON feed、给 Agent 读取的 `llms.txt`。
 
 ## 博客
